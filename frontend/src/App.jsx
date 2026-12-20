@@ -2,6 +2,8 @@
 import { useState } from "react";
 import "./App.css";
 
+const API_URL = "https://taskflow-backend-h1w1.onrender.com";
+
 function App() {
   const [page, setPage] = useState("signup");
   const [name, setName] = useState("");
@@ -10,7 +12,6 @@ function App() {
   const [otp, setOtp] = useState("");
   const [newPassword, setNewPassword] = useState("");
   const [message, setMessage] = useState("");
-
   const [tasks, setTasks] = useState([]);
   const [taskTitle, setTaskTitle] = useState("");
   const [taskDescription, setTaskDescription] = useState("");
@@ -21,7 +22,7 @@ function App() {
     setMessage("Creating account...");
 
     try {
-      const response = await fetch("http://localhost:5000/api/auth/register", {
+      const response = await fetch(`${API_URL}/api/auth/register`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ name, email, password }),
@@ -45,7 +46,7 @@ function App() {
     setMessage("Verifying OTP...");
 
     try {
-      const response = await fetch("http://localhost:5000/api/auth/verify-otp", {
+      const response = await fetch(`${API_URL}/api/auth/verify-otp`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ email, otp }),
@@ -71,7 +72,7 @@ function App() {
 
     try {
       const response = await fetch(
-        "http://localhost:5000/api/auth/forgot-password",
+        `${API_URL}/api/auth/forgot-password`,
         {
           method: "POST",
           headers: { "Content-Type": "application/json" },
@@ -99,7 +100,7 @@ function App() {
 
     try {
       const response = await fetch(
-        "http://localhost:5000/api/auth/reset-password",
+        `${API_URL}/api/auth/reset-password`,
         {
           method: "POST",
           headers: { "Content-Type": "application/json" },
@@ -125,7 +126,7 @@ function App() {
   // GET TASKS
   const fetchTasks = async (token) => {
     try {
-      const response = await fetch("http://localhost:5000/api/tasks", {
+      const response = await fetch(`${API_URL}/api/tasks`, {
         headers: {
           Authorization: `Bearer ${token}`,
         },
@@ -149,7 +150,7 @@ function App() {
     setMessage("Logging in...");
 
     try {
-      const response = await fetch("http://localhost:5000/api/auth/login", {
+      const response = await fetch(`${API_URL}/api/auth/login`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ email, password }),
@@ -160,7 +161,6 @@ function App() {
       if (response.ok) {
         localStorage.setItem("token", data.token);
         localStorage.setItem("user", JSON.stringify(data.user));
-
         setName(data.user.name);
         await fetchTasks(data.token);
         setPage("dashboard");
@@ -180,7 +180,7 @@ function App() {
     const token = localStorage.getItem("token");
 
     try {
-      const response = await fetch("http://localhost:5000/api/tasks", {
+      const response = await fetch(`${API_URL}/api/tasks`, {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
@@ -212,7 +212,7 @@ function App() {
     const token = localStorage.getItem("token");
 
     try {
-      const response = await fetch(`http://localhost:5000/api/tasks/${id}`, {
+      const response = await fetch(`${API_URL}/api/tasks/${id}`, {
         method: "DELETE",
         headers: {
           Authorization: `Bearer ${token}`,
@@ -238,7 +238,6 @@ function App() {
   const handleLogout = () => {
     localStorage.removeItem("token");
     localStorage.removeItem("user");
-
     setTasks([]);
     setName("");
     setPassword("");
@@ -252,7 +251,9 @@ function App() {
     <div className="signup-container">
       <div className="signup-card">
         <h1>TaskFlow</h1>
-        <p className="subtitle">Organize your work. Simplify your life.</p>
+        <p className="subtitle">
+          Organize your work. Simplify your life.
+        </p>
 
         {/* SIGNUP */}
         {page === "signup" && (
@@ -447,7 +448,9 @@ function App() {
               <button type="submit">Add Task</button>
             </form>
 
-            <h2 className="task-heading">My Tasks ({tasks.length})</h2>
+            <h2 className="task-heading">
+              My Tasks ({tasks.length})
+            </h2>
 
             {tasks.length === 0 ? (
               <p className="description">
