@@ -1,0 +1,178 @@
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: Arial, sans-serif;
+  background: #f3f4f8;
+}
+
+.signup-container {
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+}
+
+.signup-card {
+  width: 100%;
+  max-width: 480px;
+  background: white;
+  padding: 35px;
+  border-radius: 14px;
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.08);
+}
+
+.signup-card h1 {
+  text-align: center;
+  color: #635bff;
+  font-size: 30px;
+  margin-bottom: 8px;
+}
+
+.subtitle {
+  text-align: center;
+  color: #777;
+  font-size: 13px;
+  margin-bottom: 30px;
+}
+
+.signup-card h2 {
+  color: #222;
+  font-size: 23px;
+  margin-bottom: 8px;
+}
+
+.description {
+  color: #888;
+  font-size: 14px;
+  margin-bottom: 25px;
+}
+
+.signup-card form {
+  display: flex;
+  flex-direction: column;
+}
+
+.signup-card label {
+  font-size: 14px;
+  font-weight: bold;
+  margin-bottom: 8px;
+  color: #333;
+}
+
+.signup-card input {
+  padding: 13px;
+  border: 1px solid #ddd;
+  border-radius: 7px;
+  margin-bottom: 20px;
+  font-size: 14px;
+  outline: none;
+}
+
+.signup-card input:focus {
+  border-color: #635bff;
+}
+
+.signup-card button {
+  padding: 14px;
+  background: #635bff;
+  color: white;
+  border: none;
+  border-radius: 7px;
+  font-size: 15px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.signup-card button:hover {
+  background: #5148e5;
+}
+
+.message {
+  text-align: center;
+  margin-top: 18px;
+  font-size: 14px;
+  color: #635bff;
+}
+
+.footer-text {
+  text-align: center;
+  margin-top: 25px;
+  font-size: 13px;
+  color: #777;
+}
+
+.footer-text span {
+  color: #635bff;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+/* DASHBOARD */
+
+.dashboard {
+  width: 100%;
+}
+
+.dashboard .description {
+  margin-top: 8px;
+}
+
+.dashboard .task-heading {
+  margin-top: 35px;
+  margin-bottom: 18px;
+  font-size: 20px;
+}
+
+.task-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.task-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  padding: 15px;
+  border: 1px solid #eee;
+  border-radius: 9px;
+  background: #fafaff;
+}
+
+.task-item h3 {
+  font-size: 15px;
+  color: #222;
+  margin-bottom: 6px;
+  overflow-wrap: anywhere;
+}
+
+.task-item p {
+  font-size: 13px;
+  color: #777;
+  overflow-wrap: anywhere;
+}
+
+.task-item .delete-button {
+  background: #ffeded;
+  color: #e53935;
+  padding: 9px 13px;
+  font-size: 12px;
+  flex-shrink: 0;
+}
+
+.task-item .delete-button:hover {
+  background: #ffdada;
+}
+
+@media (max-width: 500px) {
+  .signup-card {
+    padding: 25px 20px;
+  }
+}
